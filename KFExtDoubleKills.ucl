@@ -1,0 +1,1 @@
+Mutator=(ClassName=KFExtDoubleKills.DoubleKills,GroupName=KFExtDoubleKills,IconMaterialName=MutatorArt.nosym,FriendlyName=KFExtDoubleKills.DoubleKills.FriendlyName,Description=KFExtDoubleKills.DoubleKills.Description,FallbackName="Double kill credit",FallbackDesc="Configurable lifetime kill credit. Server-only; stock progression checks still apply.")
