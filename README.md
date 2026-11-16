@@ -67,3 +67,8 @@ root, with this independent checkout at `mods/KFExtDoubleKills`. See
 The helper compiles in a disposable copy of the SDK. The output path is recorded
 in `private/compiled-KFExtDoubleKills-path.txt`. The compiled UnrealScript package
 is used by the Linux server; the Windows compiler does not make it a Windows DLL.
+
+## License
+
+This mod's original source code and documentation are licensed under
+**GPL-3.0-only**. See [LICENSE](LICENSE) for the full license text.
