@@ -6,7 +6,17 @@ A player who kills one zed can receive **two lifetime kills** while scoring one 
 
 In stock WebAdmin or ModernAdmin, open **Double kill credit**. **Kill multiplier** is the total credit per qualifying kill, from 1 to 100. It defaults to 2. Set it to 1 or clear **Enabled** to stop awarding the bonus. Saving applies to the next kill.
 
-For file-based configuration, edit `System/KFExtDoubleKills.ini` while the server is stopped. [Example INI](KFExtDoubleKills.ini.example)
+### Which kills count?
+
+With the default multiplier, a player who starts at 100 lifetime kills and kills three zeds is credited with 106 if the game accepts the stat update. Their match scoreboard shows three kills. A teammate who assisted earns no extra lifetime kills from this mod. A zed killed by the environment with no credited player also awards no bonus.
+
+For a triple-credit event, use the following section in `System/KFExtDoubleKills.ini` while the server is stopped, or set **Kill multiplier** to **3** in WebAdmin during play. Returning it to 2 changes future kills only. [Example INI](KFExtDoubleKills.ini.example)
+
+```ini
+[KFExtDoubleKills.Rules]
+bEnabled=True
+KillMultiplier=3
+```
 
 ## Install
 
