@@ -1,52 +1,18 @@
-# Double lifetime kill credit
+# Double Kill Credit
 
-Request extra lifetime `Kills` credit for player-attributed zed deaths: **2× by
-default**. Scoreboard kills, cash, damage, other perk counters and achievements
-are not multiplied.
-
-## Install
-
-1. [Compile the package](DEVELOPMENT.md), then stop the server and copy
-   `KFExtDoubleKills.u` and `KFExtDoubleKills.ucl` to its `System/` directory.
-2. Add `KFExtDoubleKills.DoubleKills` to the startup URL's comma-separated
-   `Mutator` list.
-3. Start the server.
-
-```text
-KF-WestLondon?game=KFMod.KFGameType?Mutator=KFExtDoubleKills.DoubleKills
-```
-
-Clients need no download. Do not add the package to `ServerPackages`.
-No other mod or native extension is required. **Stock progression checks still
-decide whether the requested credit is accepted and persisted.**
+A player who kills one zed can receive **two lifetime kills** while scoring one kill in the match and earning the usual cash. The multiplier applies only to KF1's lifetime `Kills` stat. The game's normal progression checks determine whether that credit persists.
 
 ## Configure
 
-Open **Configuration & maps → Double kill credit** in stock WebAdmin or
-ModernAdmin. Saving applies to subsequent kills immediately and persists to
-`System/KFExtDoubleKills.ini`.
+In stock WebAdmin or ModernAdmin, open **Double kill credit**. **Kill multiplier** is the total credit per qualifying kill, from 1 to 100. It defaults to 2. Set it to 1 or clear **Enabled** to stop awarding the bonus. Saving applies to the next kill.
 
-| Setting | Default | Effect |
-| --- | --- | --- |
-| Enabled | On | Allow bonus lifetime credit. Off leaves the mutator installed but inactive. |
-| Kill multiplier | 2 | Total credit per eligible kill, from 1 to 100. Set 1 for no bonus. |
+For file-based configuration, edit `System/KFExtDoubleKills.ini` while the server is stopped. [Example INI](KFExtDoubleKills.ini.example)
 
-Optional INI:
+## Install
 
-```ini
-[KFExtDoubleKills.Rules]
-bEnabled=True
-KillMultiplier=2
-```
+1. [Build with the KF1 SDK](DEVELOPMENT.md). Stop the server and copy `KFExtDoubleKills.u` and `KFExtDoubleKills.ucl` into `System/`.
+2. Add `KFExtDoubleKills.DoubleKills` to the startup URL's `?Mutator=` list and any map-vote profiles that should run it. Start the server.
 
-Manual file edits require a restart. The mod reads in-memory defaults per kill,
-not the file. Existing stats are unchanged.
+The mutator runs server-side. Leave it out of `ServerPackages`. If upgrading from the old combined package, remove `KFExtServerMods.DoubleKills` from the same lists.
 
-## Upgrade or remove
-
-Preserve your INI when replacing the package. Remove the startup mutator entry
-and restart to uninstall; its files can then be removed. Do not run the older
-`KFExtServerMods.DoubleKills` together with this version.
-
-[Build instructions](DEVELOPMENT.md) ·
 [GPL-3.0-only](LICENSE)
